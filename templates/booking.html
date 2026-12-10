@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Book a demo session · HappinessFactors{% endblock %}
+{% block description %}Explore fictional availability and create a local demo booking in the prototype.{% endblock %}
+{% block content %}
+<section class="feature-hero section-wrap booking-hero">
+  <p class="eyebrow">A friendly first step</p>
+  <h1>Let’s find a time<br><em>for a demo.</em></h1>
+  <p class="feature-lead">Try the booking experience with fictional session types and demo availability. This is not a real appointment.</p>
+  <div class="notice-banner"><span aria-hidden="true">✳</span><p><strong>Prototype only:</strong> use fictional contact details. No real appointments are offered, and no notification is sent. Details stay in the local database.</p></div>
+</section>
+<section class="feature-content section-wrap booking-layout">
+  <form class="panel booking-form" id="booking-form" data-min-date="{{ min_date }}" data-max-date="{{ max_date }}">
+    <div class="panel-heading">
+      <span class="panel-step">DEMO AVAILABILITY · FICTIONAL</span>
+      <h2>Choose your demo session</h2>
+      <p>All times shown are sample slots for this prototype.</p>
+    </div>
+    <label class="field-label" for="session-type">Session type</label>
+    <select id="session-type" name="sessionType" required>
+      <option value="">Choose a demo session</option>
+      <option value="Personal wellbeing introduction">Personal wellbeing introduction · 20 min</option>
+      <option value="Guided breathing demo">Guided breathing demo · 15 min</option>
+      <option value="Workplace wellness overview">Workplace wellness overview · 30 min</option>
+    </select>
+    <div class="booking-fields-row">
+      <div><label class="field-label" for="booking-date">Date</label><input id="booking-date" name="date" type="date" min="{{ min_date }}" max="{{ max_date }}" required></div>
+      <div><label class="field-label" for="booking-time">Demo time</label>
+        <select id="booking-time" name="time" required>
+          <option value="">Select a date first</option>
+        </select>
+      </div>
+    </div>
+    <label class="field-label" for="booking-name">Demo name</label>
+    <input id="booking-name" name="name" type="text" maxlength="80" autocomplete="off" required placeholder="Use a fictional name">
+    <label class="field-label" for="booking-email">Demo email address</label>
+    <input id="booking-email" name="email" type="email" maxlength="254" autocomplete="off" required placeholder="demo@example.test">
+    <label class="consent-label"><input type="checkbox" id="booking-consent" required><span>I understand this is a fictional local demo booking, not a real appointment.</span></label>
+    <button class="button button-dark" type="submit">Confirm demo booking <span aria-hidden="true">→</span></button>
+    <p class="form-message" id="booking-message" role="status" aria-live="polite"></p>
+  </form>
+  <aside class="booking-side">
+    <div class="panel demo-side-note">
+      <span class="booking-stamp" aria-hidden="true"><span>DEMO<br>ONLY</span>✳</span>
+      <h2>A safe space to explore</h2>
+      <p>Fictional booking details are saved only in this local prototype database. The demo has no connection to a real calendar or service.</p>
+    </div>
+    <div class="panel booking-list-panel">
+      <p class="panel-step">LOCAL DEMO BOOKINGS</p>
+      <h2>Your demo bookings</h2>
+      <ul class="booking-list" id="booking-list"></ul>
+      <p class="empty-state" id="booking-empty">No demo bookings yet.</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/booking.js', v=2) }}" defer></script>{% endblock %}

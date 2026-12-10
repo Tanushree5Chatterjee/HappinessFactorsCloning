@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Mood tracker · HappinessFactors{% endblock %}
+{% block description %}A private, local mood check-in and look back at your week.{% endblock %}
+{% block content %}
+<section class="feature-hero section-wrap">
+  <p class="eyebrow">A moment with yourself</p>
+  <h1>How are you<br><em>feeling today?</em></h1>
+  <p class="feature-lead">There’s no right answer. Take a moment to notice what’s here, just as it is.</p>
+  <p class="local-note"><span aria-hidden="true">⌂</span> This local prototype stores check-ins in its SQLite database; reflection text is encrypted before saving.</p>
+</section>
+<section class="feature-content section-wrap mood-layout" aria-label="Mood check-in">
+  <form class="panel mood-form" id="mood-form">
+    <div class="panel-heading">
+      <span class="panel-step">TODAY, IN YOUR WORDS</span>
+      <h2>Choose what feels closest</h2>
+    </div>
+    <div class="privacy-box">
+      <p class="privacy-title">Your reflection stays private</p>
+      <p class="privacy-copy">A passphrase encrypts reflections before they are saved. It is never stored. If you forget it, saved reflections cannot be recovered.</p>
+      <label class="field-label" for="mood-passphrase" id="passphrase-label">Choose an encryption passphrase</label>
+      <input id="mood-passphrase" type="password" minlength="12" maxlength="128" autocomplete="off" aria-describedby="passphrase-help">
+      <div id="passphrase-confirm-wrap">
+        <label class="field-label confirm-label" for="mood-passphrase-confirm">Confirm your passphrase</label>
+        <input id="mood-passphrase-confirm" type="password" minlength="12" maxlength="128" autocomplete="off">
+      </div>
+      <p class="privacy-help" id="passphrase-help">Use at least 12 characters. You’ll need the same passphrase to read reflections later.</p>
+      <button class="button button-outline unlock-button" id="unlock-reflections" type="button">Set passphrase</button>
+      <button class="reset-button lock-button" id="lock-reflections" type="button" hidden>Lock reflections</button>
+      <p class="form-message" id="privacy-message" role="status" aria-live="polite"></p>
+    </div>
+    <fieldset class="mood-options">
+      <legend class="sr-only">Select your mood</legend>
+      <label class="mood-choice"><input type="radio" name="mood" value="Happy" required><span class="mood-emoji" aria-hidden="true">☀</span><span>Happy</span></label>
+      <label class="mood-choice"><input type="radio" name="mood" value="Calm"><span class="mood-emoji" aria-hidden="true">☁</span><span>Calm</span></label>
+      <label class="mood-choice"><input type="radio" name="mood" value="Neutral"><span class="mood-emoji" aria-hidden="true">◌</span><span>Neutral</span></label>
+      <label class="mood-choice"><input type="radio" name="mood" value="Sad"><span class="mood-emoji" aria-hidden="true">☂</span><span>Sad</span></label>
+      <label class="mood-choice"><input type="radio" name="mood" value="Stressed"><span class="mood-emoji" aria-hidden="true">〰</span><span>Stressed</span></label>
+    </fieldset>
+    <label class="field-label" for="reflection">A few words about today <span>optional</span></label>
+    <textarea id="reflection" name="reflection" maxlength="280" rows="4" placeholder="What’s taking up space in your mind?"></textarea>
+    <div class="field-meta"><span>Keep it short and just for you.</span><span id="reflection-count">0 / 280</span></div>
+    <button class="button button-dark" type="submit">Save today’s check-in <span aria-hidden="true">→</span></button>
+    <p class="form-message" id="mood-message" role="status" aria-live="polite"></p>
+  </form>
+  <aside class="panel week-panel" aria-labelledby="week-title">
+    <div class="panel-heading">
+      <span class="panel-step">A GENTLE LOOK BACK</span>
+      <h2 id="week-title">Your week, at a glance</h2>
+      <p>Your check-ins are for reflection, not a scorecard.</p>
+    </div>
+    <div class="chart-wrap"><canvas id="mood-chart" aria-label="Mood check-ins for the last seven days" role="img"></canvas></div>
+    <ul class="entry-list" id="mood-entries" aria-label="Previous mood entries"></ul>
+    <p class="empty-state" id="mood-empty">Your saved check-ins will appear here.</p>
+  </aside>
+</section>
+<section class="section-wrap gentle-reminder">
+  <span aria-hidden="true">✳</span><p>Whatever you’re feeling, you don’t have to rush past it.</p>
+</section>
+{% endblock %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/mood.js', v=2) }}" defer></script>{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Wellness check-in · HappinessFactors{% endblock %}
+{% block description %}A short, self-reported reflection on everyday wellbeing habits.{% endblock %}
+{% block content %}
+<section class="feature-hero section-wrap">
+  <p class="eyebrow">Get curious, not critical</p>
+  <h1>A check-in for<br><em>where you are.</em></h1>
+  <p class="feature-lead">A few thoughtful questions about everyday life can help you notice what’s supporting you — and what might need a little care.</p>
+  <div class="notice-banner"><span aria-hidden="true">♡</span><p>This is a self-reflection tool, not a medical assessment or diagnosis.</p></div>
+</section>
+<section class="feature-content section-wrap">
+  <form class="panel assessment-form" id="assessment-form">
+    <div class="assessment-progress"><span id="question-progress">9 questions · about 2 minutes</span><span>Take your time</span></div>
+    {% set questions = [
+      ("stress", "How manageable has your everyday stress felt lately?", ["Not manageable", "A little manageable", "Somewhat", "Mostly", "Very manageable"]),
+      ("sleep", "How rested do you usually feel after sleep?", ["Not rested", "A little rested", "Somewhat", "Mostly rested", "Well rested"]),
+      ("work", "How manageable has your work or daily pressure felt?", ["Overwhelming", "Very difficult", "Up and down", "Mostly manageable", "Comfortable"]),
+      ("energy", "How often do you have enough energy for the things that matter to you?", ["Rarely", "Sometimes", "About half the time", "Often", "Nearly always"]),
+      ("breaks", "How often do you make a little space for breaks or quiet moments?", ["Almost never", "Rarely", "Sometimes", "Often", "Most days"]),
+      ("connection", "How connected do you feel to people you can lean on?", ["Not connected", "A little", "Somewhat", "Quite connected", "Very connected"]),
+      ("enjoyment", "How often do you make time for something you enjoy?", ["Almost never", "Rarely", "Sometimes", "Often", "Most days"]),
+      ("boundaries", "How well are you able to protect time for rest outside work or responsibilities?", ["Not well", "A little", "Somewhat", "Mostly", "Very well"]),
+      ("hope", "How hopeful do you feel about finding small ways to support your wellbeing?", ["Not hopeful", "A little hopeful", "Somewhat", "Mostly hopeful", "Very hopeful"])
+    ] %}
+    {% for key, question, answers in questions %}
+    <fieldset class="question-card">
+      <legend><span class="question-number">{{ "%02d"|format(loop.index) }}</span>{{ question }}</legend>
+      <div class="answer-options">
+        {% for answer in answers %}
+        <label><input type="radio" name="{{ key }}" value="{{ loop.index0 }}" required><span>{{ answer }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <button class="button button-dark" type="submit">See my reflection <span aria-hidden="true">→</span></button>
+    <p class="form-message" id="assessment-message" role="status" aria-live="polite"></p>
+  </form>
+  <section class="panel result-panel" id="assessment-result" aria-live="polite" aria-labelledby="result-title" hidden>
+    <span class="result-flower" aria-hidden="true">✳</span>
+    <p class="panel-step">A REFLECTION, NOT A LABEL</p>
+    <h2 id="result-title">Your wellbeing snapshot</h2>
+    <div class="score-display"><span id="wellness-score">—</span><span>out of 100</span></div>
+    <p id="result-summary" class="result-summary"></p>
+    <h3>A few gentle next steps</h3>
+    <ul id="recommendation-list" class="recommendation-list"></ul>
+    <p class="disclaimer">This simple score reflects only your answers today. It is not a diagnosis, screening, or substitute for professional care.</p>
+    <p class="form-message" id="assessment-result-message" role="status" aria-live="polite"></p>
+    <button class="button button-outline" id="retake-assessment" type="button">Reflect again</button>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/assessment.js', v=2) }}" defer></script>{% endblock %}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f0">
+    <meta name="description" content="Small, thoughtful tools for a steadier, happier day.">
+    <title>HappinessFactors — make room for feeling good</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v=2) }}">
+    <script src="{{ url_for('static', filename='js/api.js', v=2) }}" defer></script>
+    <script src="{{ url_for('static', filename='js/main.js', v=2) }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="HappinessFactors home">
+        <span class="brand-mark" aria-hidden="true">h<span>✳</span></span>
+        <span class="brand-name">happiness<span>factors</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#approach">Our approach</a>
+        <a href="#toolkit">Your toolkit</a>
+        <a href="#about">About us</a>
+        <a class="nav-cta" href="{{ url_for('booking') }}">Book a demo session <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A little more good, every day</p>
+          <h1 id="hero-title">Make room for<br><em>feeling good.</em></h1>
+          <p class="hero-intro">Life asks a lot of us. Find simple ways to feel calmer, more connected, and a little more like yourself — one small moment at a time.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#toolkit">Find your starting point <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#approach">Get to know us <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="avatar-stack" aria-hidden="true"><span>☺</span><span>✿</span><span>☼</span></span>
+            <p>Small steps count. Start wherever you are.</p>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a peaceful garden at sunrise">
+          <div class="sun"></div>
+          <div class="art-caption"><span class="caption-line"></span><span>A softer kind of progress</span></div>
+          <div class="hill hill-back"></div>
+          <div class="hill hill-front"></div>
+          <div class="flower flower-one"><span></span></div>
+          <div class="flower flower-two"><span></span></div>
+          <div class="flower flower-three"><span></span></div>
+          <span class="art-sparkle sparkle-one" aria-hidden="true">✳</span>
+          <span class="art-sparkle sparkle-two" aria-hidden="true">✦</span>
+          <span class="art-sparkle sparkle-three" aria-hidden="true">·</span>
+        </div>
+        <a class="scroll-cue" href="#approach"><span aria-hidden="true">↓</span> Take a breath, look around</a>
+      </section>
+
+      <section class="approach section-wrap" id="approach" aria-labelledby="approach-title">
+        <div class="section-heading">
+          <p class="eyebrow">Wellbeing for real life</p>
+          <h2 id="approach-title">Not a big life overhaul.<br><em>Just a better next moment.</em></h2>
+        </div>
+        <div class="approach-copy">
+          <p>HappinessFactors brings together mindful practices and practical tools to help busy people care for their wellbeing — at work and beyond.</p>
+          <a class="text-link" href="#toolkit">Meet your toolkit <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="values-grid">
+          <article class="value-card value-mind">
+            <span class="value-icon" aria-hidden="true">◌</span>
+            <p class="value-number">01 / MIND</p>
+            <h3>Find a little clarity</h3>
+            <p>Make space to notice what you need, without judging where you are.</p>
+          </article>
+          <article class="value-card value-body">
+            <span class="value-icon" aria-hidden="true">⌁</span>
+            <p class="value-number">02 / BODY</p>
+            <h3>Come back to yourself</h3>
+            <p>Small, gentle practices can help you pause and reconnect with the present.</p>
+          </article>
+          <article class="value-card value-growth">
+            <span class="value-icon" aria-hidden="true">✳</span>
+            <p class="value-number">03 / GROWTH</p>
+            <h3>Grow at your own pace</h3>
+            <p>Build habits that feel doable, personal, and kind to your real life.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="toolkit section-wrap" id="toolkit" aria-labelledby="toolkit-title">
+        <div class="toolkit-top">
+          <div>
+            <p class="eyebrow">A toolkit for your day</p>
+            <h2 id="toolkit-title">Pick what feels<br><em>right for right now.</em></h2>
+          </div>
+          <p class="toolkit-intro">No perfect routine required. Explore a few ideas and choose what meets you where you are.</p>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card tool-mood">
+            <div class="tool-card-top"><span class="tool-icon" aria-hidden="true">☼</span><span class="tool-number">01</span></div>
+            <p class="tool-category">CHECK IN</p>
+            <h3>A moment with your mood</h3>
+            <p>Name how today feels and make a little room for what’s on your mind.</p>
+            <a class="tool-link" href="{{ url_for('mood_tracker') }}">Open mood tracker <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card tool-assessment">
+            <div class="tool-card-top"><span class="tool-icon" aria-hidden="true">◎</span><span class="tool-number">02</span></div>
+            <p class="tool-category">GET CURIOUS</p>
+            <h3>Your personal wellbeing check-in</h3>
+            <p>Reflect on everyday rhythms like rest, pressure, and the things that lift you.</p>
+            <a class="tool-link" href="{{ url_for('assessment') }}">Start a check-in <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card tool-breathe">
+            <div class="tool-card-top"><span class="tool-icon" aria-hidden="true">≈</span><span class="tool-number">03</span></div>
+            <p class="tool-category">FIND YOUR PAUSE</p>
+            <h3>A few minutes to breathe</h3>
+            <p>Make a little pocket of calm with a guided inhale, hold, and exhale.</p>
+            <a class="tool-link" href="{{ url_for('breathing') }}">Try a breathing pause <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card tool-learn">
+            <div class="tool-card-top"><span class="tool-icon" aria-hidden="true">✳</span><span class="tool-number">04</span></div>
+            <p class="tool-category">KEEP LEARNING</p>
+            <h3>Ideas to take with you</h3>
+            <p>Browse approachable lessons and resources for a more balanced day.</p>
+            <a class="tool-link" href="{{ url_for('courses') }}">Browse the library <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="quote-band" aria-label="A gentle reminder">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <p>You don’t have to have it all figured out<br>to take <em>one kind step.</em></p>
+        <span class="quote-flower" aria-hidden="true">✳</span>
+      </section>
+
+      <section class="about section-wrap" id="about" aria-labelledby="about-title">
+        <div class="about-art" aria-hidden="true">
+          <div class="about-orbit orbit-one"></div>
+          <div class="about-orbit orbit-two"></div>
+          <div class="about-sun"></div>
+          <span class="about-star star-a">✳</span><span class="about-star star-b">✦</span>
+          <span class="about-art-label">A practice, not a finish line</span>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">A little about us</p>
+          <h2 id="about-title">Wellbeing that makes space for <em>all of you.</em></h2>
+          <p>HappinessFactors is here to make everyday wellbeing feel more human and more doable. We believe the path to feeling better can include mindful traditions, modern thinking, and the small choices that fit your own life.</p>
+          <p>Whether you’re finding a moment of calm or building healthier habits over time, you deserve tools that meet you with care.</p>
+          <a class="button button-outline" href="{{ url_for('courses') }}">Explore the learning library <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="booking-preview section-wrap" id="booking-preview" aria-labelledby="booking-title">
+        <div class="booking-card">
+          <div class="booking-copy">
+            <p class="eyebrow">A friendly first step</p>
+            <h2 id="booking-title">Curious about what comes next?</h2>
+            <p>Choose from clearly fictional demo availability in our local booking prototype. No real appointments are offered or created.</p>
+          </div>
+          <div class="booking-action">
+            <span class="booking-stamp" aria-hidden="true"><span>DEMO<br>ONLY</span>✳</span>
+            <a class="button button-dark" href="{{ url_for('booking') }}">View demo slots <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="#home" aria-label="HappinessFactors home">
+          <span class="brand-mark" aria-hidden="true">h<span>✳</span></span>
+          <span class="brand-name">happiness<span>factors</span></span>
+        </a>
+        <p>A softer place to start feeling good.</p>
+        <a class="footer-back" href="#home">Back to the top <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="footer-bottom">
+        <span>Independent local prototype · Not medical advice</span>
+        <span>Made for a little more good, every day <span aria-hidden="true">♥</span></span>
+      </div>
+    </footer>
+  </body>
+</html>

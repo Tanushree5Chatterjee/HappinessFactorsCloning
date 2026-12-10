@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Learning library · HappinessFactors{% endblock %}
+{% block description %}Browse short wellness learning resources and save the ones you want to revisit.{% endblock %}
+{% block content %}
+<section class="feature-hero section-wrap">
+  <p class="eyebrow">Ideas to take with you</p>
+  <h1>Learn at your<br><em>own pace.</em></h1>
+  <p class="feature-lead">Small, approachable resources for everyday calm, connection, and growth. Pick a topic and see what speaks to you.</p>
+</section>
+<section class="feature-content section-wrap library-section">
+  <div class="library-toolbar panel">
+    <div class="toolbar-group">
+      <label for="category-filter">Explore by topic</label>
+      <select id="category-filter">
+        <option value="all">All topics</option>
+        {% for category in courses|map(attribute="category")|unique|sort %}
+        <option value="{{ category }}">{{ category }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <label class="saved-filter"><input type="checkbox" id="saved-only"><span>Show saved only</span></label>
+    <span class="course-count" id="course-count">{{ courses|length }} resources</span>
+  </div>
+  <fieldset class="interest-picker">
+    <legend>What are you interested in? <span>Select any that feel relevant.</span></legend>
+    <label><input type="checkbox" name="interest" value="stress"><span>Stress & calm</span></label>
+    <label><input type="checkbox" name="interest" value="sleep"><span>Rest & energy</span></label>
+    <label><input type="checkbox" name="interest" value="relationships"><span>Relationships</span></label>
+    <label><input type="checkbox" name="interest" value="growth"><span>Personal growth</span></label>
+    <p class="recommendation-hint" id="recommendation-hint" aria-live="polite">Choose a few interests for tailored suggestions.</p>
+    <p class="form-message" id="bookmark-message" role="status" aria-live="polite"></p>
+  </fieldset>
+  <div class="courses-grid" id="courses-grid">
+    {% for course in courses %}
+    <article class="course-card" data-course-id="{{ course.id }}" data-category="{{ course.category }}" data-tags="{{ course.tags|join(',') }}">
+      <div class="course-art course-art-{{ loop.index }}"><span aria-hidden="true">{% if loop.index == 1 %}☼{% elif loop.index == 2 %}≈{% elif loop.index == 3 %}◌{% elif loop.index == 4 %}⌁{% elif loop.index == 5 %}✳{% else %}♧{% endif %}</span><small>{{ course.level }}</small></div>
+      <div class="course-info">
+        <div class="course-meta"><span>{{ course.category }}</span><span>{{ course.duration }}</span></div>
+        <h2>{{ course.title }}</h2>
+        <p>{{ course.description }}</p>
+        <div class="course-actions">
+          <span class="resource-label">Learning resource</span>
+          <button type="button" class="bookmark-button" aria-pressed="false" aria-label="Save {{ course.title }}"><span aria-hidden="true">♡</span><span class="bookmark-label">Save</span></button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="empty-state" id="courses-empty" hidden>No resources match these filters. Try another topic or clear saved-only.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/courses.js', v=2) }}" defer></script>{% endblock %}

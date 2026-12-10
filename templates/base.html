@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f0">
+    <meta name="description" content="{% block description %}Simple, thoughtful tools for everyday wellbeing.{% endblock %}">
+    <title>{% block title %}HappinessFactors{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v=2) }}">
+    <script src="{{ url_for('static', filename='js/api.js', v=2) }}" defer></script>
+    <script src="{{ url_for('static', filename='js/main.js', v=2) }}" defer></script>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="HappinessFactors home">
+        <span class="brand-mark" aria-hidden="true">h<span>✳</span></span>
+        <span class="brand-name">happiness<span>factors</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('home') }}#approach">Our approach</a>
+        <a href="{{ url_for('home') }}#toolkit">Toolkit</a>
+        <a class="nav-cta" href="{{ url_for('booking') }}">Demo booking <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" class="feature-main">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="{{ url_for('home') }}" aria-label="HappinessFactors home">
+          <span class="brand-mark" aria-hidden="true">h<span>✳</span></span>
+          <span class="brand-name">happiness<span>factors</span></span>
+        </a>
+        <p>A softer place to start feeling good.</p>
+        <a class="footer-back" href="{{ url_for('home') }}">Back to home <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="footer-bottom">
+        <span>Independent local prototype · Not medical advice</span>
+        <span>Demo interactions are not professional care <span aria-hidden="true">♥</span></span>
+      </div>
+    </footer>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

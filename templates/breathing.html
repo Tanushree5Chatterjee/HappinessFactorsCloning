@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Guided breathing · HappinessFactors{% endblock %}
+{% block description %}A simple paced breathing exercise with a gentle inhale, hold, and exhale cycle.{% endblock %}
+{% block content %}
+<section class="feature-hero section-wrap">
+  <p class="eyebrow">Find your pause</p>
+  <h1>One breath<br><em>at a time.</em></h1>
+  <p class="feature-lead">Settle into a comfortable position. Follow the circle at your own pace, and stop whenever you need.</p>
+</section>
+<section class="feature-content section-wrap breathing-layout">
+  <div class="panel breathing-panel">
+    <div class="breathing-controls">
+      <label for="session-duration">Session length</label>
+      <select id="session-duration" name="duration">
+        <option value="1">1 minute</option>
+        <option value="3" selected>3 minutes</option>
+        <option value="5">5 minutes</option>
+        <option value="10">10 minutes</option>
+      </select>
+    </div>
+    <div class="breath-visual" id="breath-visual" data-stage="ready" aria-live="polite">
+      <div class="breath-orbit"><div class="breath-core"><span class="breath-stage" id="breath-stage">Ready when you are</span><span class="breath-stage-count" id="breath-stage-count">Inhale · hold · exhale</span><span class="breath-count" id="breath-count">03:00</span></div></div>
+    </div>
+    <p class="breath-guidance" id="breath-guidance">The cycle is gentle: inhale, hold, then exhale. Follow your comfort rather than forcing a deep breath.</p>
+    <div class="breath-actions">
+      <button class="button button-dark" id="breath-start" type="button">Start breathing <span aria-hidden="true">→</span></button>
+      <button class="button button-outline" id="breath-pause" type="button" disabled>Pause</button>
+      <button class="reset-button" id="breath-reset" type="button">Reset</button>
+    </div>
+    <p class="form-message" id="breath-message" role="status" aria-live="polite"></p>
+  </div>
+  <aside class="breathing-aside">
+    <div class="panel">
+      <p class="panel-step">THE RHYTHM</p>
+      <ol class="breath-steps">
+        <li><span>01</span><div><strong>Inhale</strong><small>Ease in · 4 seconds</small></div></li>
+        <li><span>02</span><div><strong>Hold</strong><small>Pause gently · 4 seconds</small></div></li>
+        <li><span>03</span><div><strong>Exhale</strong><small>Let go slowly · 6 seconds</small></div></li>
+      </ol>
+    </div>
+    <div class="completed-card"><span class="completed-icon" aria-hidden="true">✳</span><div><strong id="completed-count">0</strong><span>completed sessions in this local prototype</span></div></div>
+    <p class="small-print">If focusing on your breath feels uncomfortable, stop and return to your natural breathing. You can reset at any time.</p>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/breathing.js', v=2) }}" defer></script>{% endblock %}
